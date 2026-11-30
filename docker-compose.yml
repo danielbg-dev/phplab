@@ -1,0 +1,56 @@
+name: phplab
+
+services:
+  webserver:
+    image: danielbg1409/web-php-8.5:latest
+    container_name: webserver-phplab
+    hostname: phplab.hostname
+    networks:
+      - phplab-net
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      TZ: America/Mexico_City
+
+  postgres:
+    image: postgres:18
+    container_name: postgres-18-phplab
+    hostname: phplab-db.hostname
+    networks:
+      - phplab-net
+    ports:
+      - "5432:5432"
+    volumes:
+      - v-postgres-phplab:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Password123.
+      TZ: America/Mexico_City
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit-phplab
+    hostname: mailpit.hostname
+    networks:
+      - phplab-net
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    volumes:
+      - v-mailpit-phplab:/data
+    environment:
+      TZ: America/Mexico_City
+
+networks:
+  phplab-net:
+    name: phplab-net
+    driver: bridge
+
+volumes:
+  v-postgres-phplab:
+    name: v-postgres-phplab
+  v-mailpit-phplab:
+    name: v-mailpit-phplab
