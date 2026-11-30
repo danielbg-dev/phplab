@@ -16,8 +16,14 @@ unset($_SESSION['error'], $_SESSION['previo']);
     <form action="procesar.php" method="post">
         <label for="nombre">Ingresa un comentario:</label>
         <br><br>
-        <textarea name="comentario" rows="5" cols="70"></textarea>
-        <br><br>
+        <textarea name="comentario" rows="5" cols="70"><?php echo htmlspecialchars($previo); ?></textarea>
+        <br>
+        <?php if (!empty($error)): ?>
+            <font color="red">
+                <?php echo htmlspecialchars($error); ?>
+            </font>
+        <?php endif; ?>
+        <br>
 
         <em>Se permiten las siguientes etiquetas:<?php echo htmlentities("<b><i><p><br><ul><ol><li>"); ?></em>
 
