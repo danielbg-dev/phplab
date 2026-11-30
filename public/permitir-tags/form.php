@@ -1,0 +1,29 @@
+<?php
+session_start();
+$error  = $_SESSION['error']  ?? '';
+$previo = $_SESSION['previo'] ?? '';
+unset($_SESSION['error'], $_SESSION['previo']);
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario</title>
+</head>
+<body>
+    <h1>Comentarios</h1>
+
+    <form action="procesar.php" method="post">
+        <label for="nombre">Ingresa un comentario:</label>
+        <br><br>
+        <textarea name="comentario" rows="5" cols="70"></textarea>
+        <br><br>
+
+        <em>Se permiten las siguientes etiquetas:<?php echo htmlentities("<b><i><p><br><ul><ol><li>"); ?></em>
+
+        <br><br>
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
+
