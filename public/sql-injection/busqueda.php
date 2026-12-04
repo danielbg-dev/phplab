@@ -14,13 +14,11 @@ if (isset($_GET['q'])) {
     try {
         $sql = "SELECT * FROM nota WHERE id_usuario = " . $id_usuario . " AND contenido LIKE '%" . $q . "%'";
         echo $sql;
-        
         $stmt = $pdo->query($sql);
-        $registros = $stmt->fetchall(PDO::FETCH_ASSOC);
-        
-        } catch(PDOException $ex) {
-            echo 'Error de conexión: ' . $ex->getMessage();
-            }
+        $registros = $stmt->fetchall(PDO::FETCH_ASSOC);        
+    } catch(PDOException $ex) {
+        echo 'Error de conexión: ' . $ex->getMessage();
+    }
 } else {
     $sql = "SELECT * FROM nota WHERE id_usuario = " . $id_usuario ;
     $stmt = $pdo->query($sql);
