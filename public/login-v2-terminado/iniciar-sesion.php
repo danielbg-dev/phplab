@@ -12,7 +12,7 @@ $password_recibido = $_POST['usr_password'] ?? '';
 
 if ($email_recibido === false || empty($password_recibido)) {
     $_SESSION['error']  = 'Las credenciales ingresadas son incorrectas';
-    $_SESSION['usr_email_previo'] = $recibido;    
+    $_SESSION['usr_email_previo'] = $_POST['usr_email'];
     header('Location: login-form.php');
     exit;    
 }
@@ -43,7 +43,7 @@ if ($registro_usuario && password_verify($password_recibido, $registro_usuario['
 } 
 
 $_SESSION['error']  = 'Las credenciales ingresadas son incorrectas';
-$_SESSION['usr_email_previo'] = $recibido;    
+$_SESSION['usr_email_previo'] = $_POST['usr_email'];
 header('Location: login-form.php');
 exit;    
 

@@ -55,7 +55,7 @@ unset($_SESSION['error'], $_SESSION['usr_email_previo']);
         <p>
             <label for="email">Correo electrónico</label>
             <br>
-            <input type="text" name="usr_email" value="<?php htmlspecialchars($usr_email_previo, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="text" name="usr_email" value="<?php echo htmlspecialchars($usr_email_previo, ENT_QUOTES, 'UTF-8') ?>">
         </p>
         <p>
             <label for="clave">Contraseña</label>
