@@ -9,7 +9,7 @@
     Pantalla de login...
     <?php
     if (isset($_GET['expirada'])) {
-    echo "Tu sesión expiró por inactividad.";
+        echo "Tu sesión expiró por inactividad.";
     }
     ?>
 </body>
