@@ -24,13 +24,6 @@ if($comentario !== $recibido) {
     exit;
 }
 
-/*if (!$valido) {
-    $_SESSION['error']  = 'El nombre no es válido.';
-    $_SESSION['previo'] = $nombre;
-    header('Location: form.php');
-    exit;
-}*/
-
 $_SESSION['comentario'] = $comentario;
 header('Location: resultado.php');
 exit;
