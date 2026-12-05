@@ -8,8 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $errores = [];
 
-$correoCrudo = trim((string) filter_input(INPUT_POST, 'correo', FILTER_UNSAFE_RAW));
-$claveCruda = trim((string) filter_input(INPUT_POST, 'clave', FILTER_UNSAFE_RAW));
+$correoCrudo = $_POST['correo'] ?? '';
+$claveCruda = $_POST['clave'] ?? '';
 
 $correo = null;
 if ($correoCrudo === '') {
@@ -33,10 +33,11 @@ if ($claveCruda === '') {
 
 if ($errores) {
     $_SESSION['errores'] = $errores;
-    header('Location: form.php');
+    header('Location: ./form.php');
     exit;
 }
 
+# Manda los datos a sesión
 $_SESSION['datos'] = ['correo' => $correo, 'clave' => $clave];
-header('Location: resultado.php');
+header('Location: ./resultado.php');
 exit;
