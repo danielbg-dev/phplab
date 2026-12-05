@@ -10,18 +10,24 @@ $pdo = new PDO($dsn, 'postgres', 'Password123.', [
 
 if (isset($_GET['q'])) {
     $q = $_GET['q'];
+    $patron = '%' . $q . '%';
 
     try {
-        $sql = "SELECT * FROM nota WHERE id_usuario = " . $id_usuario . " AND contenido LIKE '%" . $q . "%'";
-        echo $sql;
-        $stmt = $pdo->query($sql);
+        # $sql = "SELECT * FROM nota WHERE id_usuario = " . $id_usuario . " AND contenido LIKE '%" . $q . "%'";
+        $sql = "SELECT * FROM nota WHERE id_usuario = :id_usuario AND contenido LIKE :q";
+        # echo $sql;
+        # $stmt = $pdo->query($sql);
+        $stmt = $pdo->prepare($sql);                
+        $stmt->execute(['id_usuario' => (int)$id_usuario, 'q' => $patron]);
         $registros = $stmt->fetchall(PDO::FETCH_ASSOC);        
+
     } catch(PDOException $ex) {
         echo 'Error de conexión: ' . $ex->getMessage();
     }
 } else {
-    $sql = "SELECT * FROM nota WHERE id_usuario = " . $id_usuario ;
-    $stmt = $pdo->query($sql);
+    $sql = "SELECT * FROM nota WHERE id_usuario = :id_usuario" ;
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['id_usuario' => $id_usuario]);
     $registros = $stmt->fetchall(PDO::FETCH_ASSOC);
 }
 

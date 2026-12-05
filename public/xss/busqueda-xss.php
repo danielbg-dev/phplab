@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $id_usuario = 1;
 
 $dsn = 'pgsql:host=postgres-18-phplab;port=5432;dbname=notas';
@@ -36,7 +38,7 @@ if (isset($_GET['q'])) {
 <body>
     <h1>Notas</h1>
 
-    <form method="get" action="./busqueda.php">
+    <form method="get" action="./busqueda-xss.php">
         <input type="text" name="q" size="40">
         <button>Buscar</button>
     </form>
